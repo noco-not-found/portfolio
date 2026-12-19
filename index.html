@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaman Ranjan · Software that runs on your own machine</title>
+<meta name="description" content="Shaman Ranjan (Noco), Computer Science at IIIT-Delhi. Projects: Aether, MangoSync, PSP Pad, EchoReset, a robotics control project and Yatra Sathi. Resume and GitHub.">
+<meta name="theme-color" content="#1c2856">
+<meta property="og:title" content="Shaman Ranjan">
+<meta property="og:description" content="Software that runs on your own machine: an on-device search engine, a Wi-Fi sync protocol, a PSP that becomes a game controller.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/img/aether.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/opening.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/button.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script src="js/menu.js" defer></script>
+<script src="js/paper.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="ts-foldout opening" id="top">
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <a href="#top" rel="home" aria-current="page">Home</a>
+    <a href="#work">Work</a>
+    <a href="#resume">Resume</a>
+    <a href="https://github.com/noco-not-found">GitHub</a>
+    <a href="mailto:shaman23498@iiitd.ac.in" data-ts-keep>Email</a>
+  </nav>
+  <h1 class="title ts-title">Shaman Ranjan</h1>
+  <p class="context">I build software that runs on your own machine: a search engine for everything I save, a file&#8209;sync protocol over home Wi&#8209;Fi, and a PSP that turns into a game controller. Third year, Computer Science, IIIT&#8209;Delhi.</p>
+  <div class="work">
+    <taste-paper style="--ts-paper-stock:#1c2856" aria-label="Six projects, one print each">
+      <a href="#aether"><img src="assets/img/aether.webp" width="1200" height="1600" alt="Aether: clusters of dots joined by lines, the topic map of saved ideas"></a>
+      <a href="#mangosync"><img src="assets/img/mangosync.webp" width="1200" height="1600" alt="MangoSync: two mango paisleys holding each other, a stream of packets between them"></a>
+      <a href="#psp-pad"><img src="assets/img/psp-pad.webp" width="1200" height="1600" alt="PSP Pad: the four face buttons, triangle, circle, cross and square, set as a repeating motif"></a>
+      <a href="#echoreset"><img src="assets/img/echoreset.webp" width="1200" height="1600" alt="EchoReset: rings echoing out from a play button, one red ring broken open"></a>
+      <a href="#robotics"><img src="assets/img/robotics.webp" width="1200" height="1600" alt="Robotics: a two-link arm reaching for a target, its earlier poses fanned behind it"></a>
+      <a href="#yatra-sathi"><img src="assets/img/yatra-sathi.webp" width="1200" height="1600" alt="Yatra Sathi: a rail track, a road and a flight path meeting at one point"></a>
+    </taste-paper>
+  </div>
+  <div class="action">
+    <a class="ts-button" href="assets/Shaman-Ranjan-Resume.pdf" download>Download resume (PDF)</a>
+  </div>
+</header>
+
+<main id="work">
+
+  <section class="project aether" id="aether" aria-labelledby="aether-h">
+    <figure class="plate plate--full">
+      <img src="assets/img/aether.webp" width="1200" height="1600" alt="" loading="lazy" decoding="async">
+    </figure>
+    <div class="project__text">
+      <h2 id="aether-h">Aether</h2>
+      <p class="lead">A local-first place to keep ideas. A Chrome extension saves pages, posts, images and videos; an engine on your own computer stores them, indexes them and finds them again, by the words or by what they mean.</p>
+      <ul class="made">
+        <li>Manifest V3 extension with an extractor for each site, feeding a FastAPI and SQLite engine</li>
+        <li>Topics found on their own with UMAP and HDBSCAN, shown as a graph of linked items</li>
+        <li>A crash-safe job queue with retry and backoff, and a localhost API locked against DNS rebinding with token auth</li>
+        <li>Shipped as a Windows app with an installer, models included</li>
+      </ul>
+      <table class="figures">
+        <caption>What changed after batching embeddings, reordering the pipeline and threading the graph work</caption>
+        <tbody>
+          <tr><th scope="row">Meaning search</th><td><s>194&nbsp;ms</s> 75&nbsp;ms</td></tr>
+          <tr><th scope="row">Saving 3,000 items</th><td><s>38&nbsp;min</s> 17&nbsp;min</td></tr>
+          <tr><th scope="row">Topic clusters, NMI</th><td>0.93</td></tr>
+          <tr><th scope="row">Automated tests</th><td>90</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">Python, FastAPI, SQLite, ONNX Runtime, JavaScript · November 2026 to now</p>
+      <p class="links"><a href="https://github.com/noco-not-found/aether">Source on GitHub</a> <a href="https://github.com/noco-not-found/aether/releases/latest">Download for Windows</a></p>
+    </div>
+  </section>
+
+  <section class="detail" aria-labelledby="search-h">
+    <h2 id="search-h">Two ways to find one thing</h2>
+    <p>Exact words find the quote you remember. Meaning finds the picture you can't put into words. Aether runs both on the device and merges the two rankings into one list.</p>
+    <ol class="flow" aria-label="How a search runs">
+      <li class="flow__q"><span>Your search</span></li>
+      <li class="flow__pair">
+        <span class="flow__way"><b>Words</b> SQLite FTS5, ranked by BM25</span>
+        <span class="flow__way"><b>Meaning</b> bge-small for text, CLIP for images, through ONNX Runtime</span>
+      </li>
+      <li class="flow__fuse"><span><b>Rank fusion</b> one list, in about 75&nbsp;ms</span></li>
+    </ol>
+  </section>
+
+  <section class="project mango" id="mangosync" aria-labelledby="mango-h">
+    <div class="project__text">
+      <h2 id="mango-h">MangoSync</h2>
+      <p class="lead">Files move between a Windows PC and an Android phone over home Wi&#8209;Fi, with no cloud and no cable. The PC watches a folder and pushes every change; the phone keeps a server running in the background to catch it.</p>
+      <ul class="made">
+        <li>A custom binary protocol over TCP for sending and deleting files</li>
+        <li>UDP broadcast so the two find each other with no setup</li>
+        <li>The Android TCP server lives in a foreground service on a background isolate; the PC reconnects on its own</li>
+      </ul>
+      <p class="meta">Flutter, Dart, TCP and UDP sockets, Android foreground services · June to July 2026</p>
+      <p class="links"><a href="https://github.com/noco-not-found/MangoSync">Source on GitHub</a></p>
+    </div>
+    <figure class="plate plate--low">
+      <img src="assets/img/mangosync.webp" width="1200" height="1600" alt="" loading="lazy" decoding="async">
+    </figure>
+    <figure class="frames" aria-labelledby="frames-cap">
+      <figcaption id="frames-cap">The whole protocol fits on two strips. Discovery on UDP port 52425, files on TCP port 52424.</figcaption>
+      <div class="strip" role="img" aria-label="File message: byte 0x01, two bytes of name length, the name, four bytes of file size, then the file bytes">
+        <span class="cell cell--op">0x01</span><span class="cell">name length <i>2&nbsp;bytes</i></span><span class="cell cell--wide">name</span><span class="cell">size <i>4&nbsp;bytes</i></span><span class="cell cell--grow">file bytes</span>
+      </div>
+      <div class="strip" role="img" aria-label="Delete message: byte 0x02, two bytes of name length, then the name">
+        <span class="cell cell--op cell--del">0x02</span><span class="cell">name length <i>2&nbsp;bytes</i></span><span class="cell cell--wide">name</span><span class="strip__end">delete</span>
+      </div>
+    </figure>
+  </section>
+
+  <section class="project psp" id="psp-pad" aria-labelledby="psp-h">
+    <div class="project__text">
+      <h2 id="psp-h">PSP Pad</h2>
+      <p class="lead">My PSP Street, plugged into a PC by USB, shows up as a wired Xbox&nbsp;360 controller. Nothing to install on the computer: Windows uses the driver it already has.</p>
+      <ul class="made">
+        <li>A kernel module on the PSP that is the controller, under ARK-4 custom firmware</li>
+        <li>A small app that loads it, shows what the PC is waiting for, and keeps a log of every USB step</li>
+        <li>Button logic and USB identity kept free of PSP code, with tests that run on a PC</li>
+      </ul>
+      <table class="figures figures--map">
+        <caption>A few of the controls</caption>
+        <tbody>
+          <tr><th scope="row">Cross, circle, square, triangle</th><td>A, B, X, Y</td></tr>
+          <tr><th scope="row">The nub</th><td>Left stick, right stick or D&#8209;pad</td></tr>
+          <tr><th scope="row">HOME and circle</th><td>Screen off, controller keeps working</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">C, PSP toolchain, USB · 2026</p>
+      <p class="links"><a href="https://github.com/noco-not-found/PSP-street-controller">Source on GitHub</a></p>
+    </div>
+    <figure class="plate plate--full">
+      <img src="assets/img/psp-pad.webp" width="1200" height="1600" alt="" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <section class="more" aria-labelledby="more-h">
+    <h2 id="more-h">More work</h2>
+    <ul class="index">
+      <li class="entry" id="echoreset">
+        <img src="assets/img/echoreset.webp" width="1200" height="1600" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3>EchoReset</h3>
+          <p>A browser extension that spots when a YouTube feed closes into an echo chamber. My B.Tech project, built with a team.</p>
+          <p class="meta">Browser extension · 2026</p>
+        </div>
+      </li>
+      <li class="entry" id="robotics">
+        <img src="assets/img/robotics.webp" width="1200" height="1600" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3>Learning how a robot arm moves</h3>
+          <p>A physics-informed network (DeLaN) learns the inverse dynamics of a simulated two-link reacher in dm_control, then computed-torque control uses it to follow a path. Robotics course project, built with a group.</p>
+          <p class="meta">Python, dm_control · December 2026</p>
+        </div>
+      </li>
+      <li class="entry" id="yatra-sathi">
+        <img src="assets/img/yatra-sathi.webp" width="1200" height="1600" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3>Yatra Sathi</h3>
+          <p>The backend of a travel CRM that books buses, trains and flights in one place: Flask REST APIs over a normalised MySQL schema with ACID transactions. Built in a team of four.</p>
+          <p class="meta">Python, Flask, MySQL, JavaScript · March to May 2025</p>
+          <p class="links"><a href="https://github.com/Sanchit-100/YatraSathi">Team repository on GitHub</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="resume" id="resume" aria-labelledby="resume-h">
+    <div class="resume__head">
+      <h2 id="resume-h">Resume</h2>
+      <a class="ts-button" href="assets/Shaman-Ranjan-Resume.pdf" download>Download resume (PDF)</a>
+    </div>
+
+    <div class="ledger">
+      <h3>Education</h3>
+      <dl>
+        <div><dt>IIIT-Delhi, B.Tech in Computer Science and Engineering</dt><dd>2023 to 2027, expected · CGPA 7.49/10</dd><dd class="note">Data structures and algorithms, operating systems, object-oriented programming, competitive programming</dd></div>
+        <div><dt>Dhruva Public School, New Delhi · Class XII, CBSE</dt><dd>2023 · 91.4%</dd></div>
+        <div><dt>Nalanda Public School, Kota · Class X, CBSE</dt><dd>2021 · 88.8%</dd></div>
+      </dl>
+    </div>
+
+    <div class="ledger">
+      <h3>Experience and leadership</h3>
+      <dl>
+        <div><dt>Web development team, E-Cell, IIIT-Delhi</dt><dd>October 2024 to now</dd></div>
+        <div><dt>Rural intern, UMEED NGO</dt><dd>June to July 2024</dd><dd class="note">Led tree-planting, youth-education and public-health drives</dd></div>
+        <div><dt>Event organising team, E-Summit, IIIT-Delhi</dt><dd>February to April 2024</dd></div>
+        <div><dt>Project team, Cyfuse, IIIT-Delhi</dt><dd>September 2023 to January 2024</dd></div>
+      </dl>
+    </div>
+
+    <div class="ledger">
+      <h3>Achievements</h3>
+      <ul class="plain">
+        <li>99.27 percentile in JEE Main 2023, all-India rank 8691, among more than a million candidates</li>
+        <li>Finalist at the Anveshan 3.0 hackathon, top 12 of 48 teams</li>
+        <li>More than 250 algorithm problems solved on LeetCode, GeeksforGeeks and Codeforces</li>
+      </ul>
+    </div>
+
+    <div class="ledger">
+      <h3>Skills</h3>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, C++, Java, C, JavaScript, Dart, SQL, HTML and CSS</dd></div>
+        <div><dt>Frameworks and databases</dt><dd>FastAPI, Flask, Flutter, JavaFX, LibGDX, REST APIs, MySQL, SQLite</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, Linux, pytest, PyInstaller, ONNX Runtime, VS Code, IntelliJ IDEA, Figma</dd></div>
+        <div><dt>Core computer science</dt><dd>Algorithms, OOP, operating systems, distributed systems, multithreading, TCP and UDP networking, databases</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Write to me</h2>
+    <p><a class="mail" href="mailto:shaman23498@iiitd.ac.in">shaman23498@iiitd.ac.in</a></p>
+    <p class="links"><a href="https://github.com/noco-not-found">github.com/noco-not-found</a> <a href="assets/Shaman-Ranjan-Resume.pdf" download>Resume (PDF)</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Shaman Ranjan, New Delhi, 2026. The prints on this page were drawn for it, after dabu, the mud-resist block printing of Rajasthan.</p>
+  <p><a href="#top">Back to the top</a></p>
+</footer>
+</body>
+</html>
